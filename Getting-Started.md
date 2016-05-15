@@ -16,11 +16,12 @@ Follow instructions on the [official Unreal Engine site](https://www.unrealengin
 
 ### Set up Unreal Project with Nim support
 
-1. Create a new UE4 project using the Unreal Editor.
+1. Create a new C++ project using the Unreal Editor.
 2. Copy files from `nimue4/stubs/` folder into the project's root folder.
 3. Open the project's root folder in VSCode (`File` -> `Open Folder`).
-4. Change paths to nimue4 and Nim inside `build.cmd` and `build.sh` files. If on Windows, change path to Visual Studio, if necessary.
-5. Add these lines to the game module's build rules constructor (`YourGame.Build.cs`):
+4. Delete all the generated `.h` and `.cpp` files from Source folder.
+5. Change paths to nimue4 and Nim inside `build.cmd` and `build.sh` files. If on Windows, change path to Visual Studio, if necessary.
+6. Add these lines to the game module's build rules constructor (`YourGame.Build.cs`):
 
     ```csharp
     var moduleDir = Path.GetDirectoryName(RulesCompiler.GetModuleFilename(this.GetType().Name));
@@ -29,10 +30,16 @@ Follow instructions on the [official Unreal Engine site](https://www.unrealengin
     PrivateIncludePaths.Add(Path.Combine(moduleDir, ".nimgen", "Private"));
     UEBuildConfiguration.bForceEnableExceptions = true;
     ```
-6. Add these lines to `Config/DefaultEngine.ini` (change `YourGame` to your project's name):
+7. These imports also have to be added at **the top** of the `Build.cs` file:
+
+    ```csharp
+    using System;
+    using System.IO;
+    ```
+8. Add these lines to `Config/DefaultEngine.ini` (change `YourGame` to your project's name):
 
     ```ini
     [/Script/Engine.Engine]
     GameEngine=/Script/YourGame.NimGameEngine
     ```
-7. From now on, run `build.cmd deploy` on Windows or `build.sh deploy` on OS X/Linux to compile and deploy your code.
+9. From now on, run `build.cmd deploy` on Windows or `./build.sh deploy` on OS X/Linux to compile and deploy your code.
