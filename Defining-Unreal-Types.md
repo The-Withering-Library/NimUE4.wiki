@@ -68,7 +68,7 @@ proc getMeshLocation*(): FVector {.bpCallable, category: "Mesh".} =
   ## Returns locations of the actor's mesh
   result = this.mesh.getComponentLocation()
 ```
-The method definition syntax is the same as for any ordinary Nim procedure. Notice that there is an implicitly added `this` argument that is a pointer to the object the method belongs to. That is similar to C++, C#, and some other object-oriented languages. `bpCallable` pragma specifies that this method can be called from Blueprints. The full list of function pragmas can be found on [[Pragmas]] page. There is also a syntax that supports all the [Unreal's Function Specifiers](https://docs.unrealengine.com/latest/INT/Programming/UnrealArchitecture/Reference/Functions/Specifiers/):
+The method (and constructor) definition syntax is the same as for any ordinary Nim procedure. Notice that there is an implicitly added `this` argument that is a pointer to the object the method belongs to. That is similar to C++, C#, and some other object-oriented languages. `bpCallable` pragma specifies that this method can be called from Blueprints. The full list of function pragmas can be found on [[Pragmas]] page. There is also a syntax that supports all the [Unreal's Function Specifiers](https://docs.unrealengine.com/latest/INT/Programming/UnrealArchitecture/Reference/Functions/Specifiers/):
 ```nim
 UFunction(BlueprintCallable):
   proc getMeshLocation*(): FVector =
