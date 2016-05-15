@@ -7,7 +7,18 @@ Below is an example of defining an Unreal Actor:
 import ue4
 
 uclass(ASomeActorWithMesh of AActor, Blueprintable):
-  var mesh {.editorReadOnly, bpReadOnly, category: "Mesh".}: ptr UStaticMeshComponent   
+  var mesh {.editorReadOnly, bpReadOnly, category: "Mesh".}: ptr UStaticMeshComponent
+  
+  proc init() {.constructor.} =
+    let sceneComp = createDefaultSubobject[USceneComponent](this, "SceneComp".toFName())
+    this.rootComponent = sceneComp
+
+    let meshObj = ctorLoadObject(UStaticMesh, "/Game/Meshes/DummyMesh")
+
+    mesh = createDefaultSubobject[UStaticMeshComponent](this, "DummyMesh".toFName())
+    mesh.staticMesh = meshObj
+    mesh.relativeScale3D = initFVector(0.25, 1.0, 0.25)
+    mesh.attachParent = sceneComp
   
   proc getMeshLocation*(): FVector {.bpCallable, category: "Mesh".} =
     ## Returns locations of the actor's mesh
@@ -37,7 +48,21 @@ UProperty(VisibleAnywhere, BlueprintReadOnly, Category = "Mesh"):
   var mesh: ptr UStaticMeshComponent
 ```
 
-Let's move on to the method declaration:
+Let's move on to the constructor definition:
+```nim
+proc init() {.constructor.} =
+  let sceneComp = createDefaultSubobject[USceneComponent](this, "SceneComp".toFName())
+  this.rootComponent = sceneComp
+
+  let meshObj = ctorLoadObject(UStaticMesh, "/Game/Meshes/DummyMesh")
+
+  mesh = createDefaultSubobject[UStaticMeshComponent](this, "DummyMesh".toFName())
+  mesh.staticMesh = meshObj
+  mesh.relativeScale3D = initFVector(0.25, 1.0, 0.25)
+  mesh.attachParent = sceneComp
+```
+Constructor is a procedure marked with `constructor` pragma. Constructor is where you initialize the object's fields. Notice that objects in UE are constructed early, so you should only rely on game assets and not on other objects (such as `UWorld`) in constructor. Logic that should be performed when the game starts belongs to `beginPlay` method of `AActor` (see below about methods).
+
 ```nim
 proc getMeshLocation*(): FVector {.bpCallable, category: "Mesh".} =
   ## Returns locations of the actor's mesh
