@@ -96,11 +96,11 @@ ustruct FDownloadInfo:
   var durationSecs*: float32
   var bytesDownloaded*: int32
 
-proc getAvgBandwidth(this: FDownloadInfo): float32 {.blueprint, category: "Download", noSideEffect.} =
+proc getAvgBandwidth(download: FDownloadInfo): float32 {.blueprint, category: "Download", noSideEffect.} =
   ## Returns avg bandwidth for the download in bytes per second
   ## or 0.0 if the download hasn't started yet
-  if durationSecs != 0.0:
-    result = float32(bytesDownloaded) / durationSecs
+  if download.durationSecs != 0.0:
+    result = float32(download.bytesDownloaded) / download.durationSecs
 ```
 
 ## Unreal Enum
