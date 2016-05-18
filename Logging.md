@@ -14,7 +14,7 @@ import ue4
 import strutils
 
 uclass APerson of AActor:
-  method beginPlay() =
+  method beginPlay() {.override, callSuper.} =
     ueLog("Hey there, my name is $#. I'm located at $#" %
           [$this.getDebugName(), $this.getActorLocation()])
 ```
