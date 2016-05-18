@@ -13,4 +13,7 @@ Pages in this wiki:
 * [[Naming Conventions]]
 
 Coming soon:
+* [[Limitations]]
 * [[Instantiating Objects]]
+* [[Cooking and Shipping]]
+* [[Strings, Names, Texts]]
