@@ -1,6 +1,6 @@
 ## Unreal Class
 
-Below is an example of defining an Unreal Actor:
+Let's start with an example of defining an Unreal Actor:
 
 ```nim
 # SomeActorWithMesh.nim
@@ -17,7 +17,7 @@ uclass(ASomeActorWithMesh of AActor, Blueprintable):
 
     mesh = createDefaultSubobject[UStaticMeshComponent](this, "DummyMesh".toFName())
     mesh.staticMesh = meshObj
-    mesh.relativeScale3D = initFVector(0.25, 1.0, 0.25)
+    mesh.relativeScale3D = vec(0.25, 1.0, 0.25)
     mesh.attachParent = sceneComp
   
   proc getMeshLocation*(): FVector {.bpCallable, category: "Mesh".} =
@@ -86,7 +86,7 @@ See [[Instantiating Objects]] page for details on how to create instances of Unr
 
 ## Unreal Struct
 
-Unreal Struct declaration is similar to class declaration, except that you have to use `ustruct` keyword. Usually, you use `ustruct` when defining data objects with no behaviour. Unlike unreal classes, structs may reside on the stack as ordinary arguments or local variables. Example:
+Unreal Struct declaration is similar to class declaration, except that you have to use `ustruct` macro. Usually, you use `ustruct` when defining data objects with no behaviour. Unlike Unreal classes, structs may reside on the stack as ordinary arguments or local variables. Example:
 
 ```nim
 # DownloadInfo.nim
