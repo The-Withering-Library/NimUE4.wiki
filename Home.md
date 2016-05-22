@@ -17,3 +17,4 @@ Coming soon:
 * [[Instantiating Objects]]
 * [[Cooking and Shipping]]
 * [[Strings, Names, Texts]]
+* [[Configuring VSCode]]
