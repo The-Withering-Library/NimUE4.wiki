@@ -25,7 +25,7 @@ Follow instructions on the [official Unreal Engine site](https://www.unrealengin
 7. Add these lines to the game module's build rules constructor (`MyGame.Build.cs`):
 
     ```csharp
-    var moduleDir = Path.GetDirectoryName(RulesCompiler.GetModuleFilename(this.GetType().Name));
+    var moduleDir = this.ModuleDirectory;
     PrivateIncludePaths.Add(Path.Combine(Environment.GetEnvironmentVariable("NIM_HOME"), "lib"));
     PublicIncludePaths.Add(Path.Combine(moduleDir, ".nimgen", "Public"));
     PrivateIncludePaths.Add(Path.Combine(moduleDir, ".nimgen", "Private"));
