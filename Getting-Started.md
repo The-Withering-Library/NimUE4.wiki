@@ -6,7 +6,7 @@ Follow instructions on the [official Unreal Engine site](https://www.unrealengin
 
 ### Set up Nim and nimue4
 
-1. Compile Nim for your platform as described at https://github.com/nim-lang/Nim/. Notice that nimue4 currently depends on `devel` branch (upcoming release) of Nim. So, after cloning the repository, run `git checkout devel`, and then follow the compilation instructions.
+1. Compile or download Nim for your platform as described at https://github.com/nim-lang/Nim/. Nim v0.14.0 or newer is required.
 
 2. [Visual Studio Code](https://code.visualstudio.com/) is the recommended environment for working with Nim code. Install VSCode by following the instructions on the website, then install `nim` extension by bringing up the command palette (`ctrl-shift-p`), selecting `Install Extension` and typing `nim`. Also, install `c#` extension to work with C# code (UE4 build files).
 
