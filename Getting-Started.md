@@ -1,8 +1,8 @@
 ### Set up Unreal Engine 4
 
-This library has been tested to work with Unreal Engine 4.12 on Windows and OS X. It may work with earlier versions of UE4, too, as long as you don't use features added in recent versions. Notice that the library intentionally doesn't provide wrappers for deprecated methods and fields.
-
 Follow instructions on the [official Unreal Engine site](https://www.unrealengine.com/) to set up Unreal Engine 4.
+
+This library has been tested to work with Unreal Engine 4.12 on Windows and OS X. It may work with earlier versions of UE4, too, as long as you don't use features added in recent versions. Notice that the library intentionally doesn't provide wrappers for deprecated methods and fields.
 
 ### Set up Nim and nimue4
 
