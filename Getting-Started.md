@@ -44,5 +44,3 @@ Follow instructions on the [official Unreal Engine site](https://www.unrealengin
     GameEngine=/Script/MyGame.NimGameEngine
     ```
 10. From now on, press `ctrl+shift+B` (`cmd+shift+B` on OS X) in VSCode to compile and deploy your code.
-
-These steps will soon be automated so that the Nim project template can be created from Unreal Editor via plugin.
